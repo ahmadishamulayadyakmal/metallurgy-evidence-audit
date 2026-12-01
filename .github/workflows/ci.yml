@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  repo-checks:
-    name: Repository hygiene
+  audit-and-tests:
+    name: Evidence auditor checks and pytest
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -17,6 +17,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Install test dependencies
+        run: python -m pip install --quiet pytest
 
       - name: Check README sections and citation metadata
         run: |
@@ -48,12 +51,25 @@ jobs:
           print("README sections and CITATION.cff: OK")
           PY
 
-      - name: Python tests (when present)
-        shell: bash
+      - name: Run pytest
+        run: python -m pytest -q
+
+      - name: Run the auditor on bundled fixtures
         run: |
-          if find tests -name 'test_*.py' -type f 2>/dev/null | grep -q .; then
-            python -m pip install --quiet pytest
-            python -m pytest -q
-          else
-            echo "No Python tests in this repository yet."
-          fi
+          python -m evidence_audit \
+            --cases-root tests/fixtures/cases \
+            --out results
+          python - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+
+          summary = json.loads(Path("results/scorecard.json").read_text(encoding="utf-8"))["summary"]
+          with Path("results/scorecard.csv").open(encoding="utf-8", newline="") as handle:
+              rows = list(csv.DictReader(handle))
+          assert summary["repos_scanned"] >= 4, summary
+          assert len(rows) == summary["checks_total"], (len(rows), summary)
+          assert set(summary["checks"]) == {"PASS", "FAIL", "UNVERIFIED"}
+          assert summary["network_enabled"] is False
+          print("Scorecard: " + str(summary["checks"]))
+          PY
