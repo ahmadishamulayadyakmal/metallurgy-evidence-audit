@@ -1,0 +1,29 @@
+repo,check,status,detail
+case_alpha_evidenced,readme_present,PASS,README.md found
+case_alpha_evidenced,evidence_sections,PASS,problem/method/results/limits sections present
+case_alpha_evidenced,doi_present,PASS,1 DOI found
+case_alpha_evidenced,url_present,PASS,1 data/code URL found
+case_alpha_evidenced,referenced_files_exist,PASS,all 1 referenced files exist
+case_alpha_evidenced,claim_provenance,PASS,"all 2 numeric claims traceable (1 local, 1 external)"
+case_alpha_evidenced,doi_registration,UNVERIFIED,network verification disabled (offline mode)
+case_beta_unlabelled,readme_present,PASS,README.md found
+case_beta_unlabelled,evidence_sections,PASS,problem/method/results/limits sections present
+case_beta_unlabelled,doi_present,PASS,1 DOI found
+case_beta_unlabelled,url_present,FAIL,no data/code URL found in audited sources
+case_beta_unlabelled,referenced_files_exist,PASS,all 1 referenced files exist
+case_beta_unlabelled,claim_provenance,FAIL,2/2 numeric claims lack provenance
+case_beta_unlabelled,doi_registration,UNVERIFIED,network verification disabled (offline mode)
+case_delta_qualitative,readme_present,PASS,README.md found
+case_delta_qualitative,evidence_sections,PASS,problem/method/results/limits sections present
+case_delta_qualitative,doi_present,FAIL,no DOI found in audited sources
+case_delta_qualitative,url_present,PASS,1 data/code URL found
+case_delta_qualitative,referenced_files_exist,UNVERIFIED,no inline-code file references found
+case_delta_qualitative,claim_provenance,UNVERIFIED,no unit-bearing numeric claims found
+case_delta_qualitative,doi_registration,UNVERIFIED,network verification disabled (offline mode)
+case_gamma_missing,readme_present,PASS,README.md found
+case_gamma_missing,evidence_sections,FAIL,"missing: method, results"
+case_gamma_missing,doi_present,FAIL,no DOI found in audited sources
+case_gamma_missing,url_present,FAIL,no data/code URL found in audited sources
+case_gamma_missing,referenced_files_exist,FAIL,1/1 missing: results/metrics.json
+case_gamma_missing,claim_provenance,FAIL,1/1 numeric claims lack provenance
+case_gamma_missing,doi_registration,UNVERIFIED,network verification disabled (offline mode)

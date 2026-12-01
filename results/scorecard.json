@@ -1,0 +1,303 @@
+{
+  "summary": {
+    "cases_root": "tests\\fixtures\\cases",
+    "repos_scanned": 4,
+    "network_enabled": false,
+    "checks_total": 28,
+    "checks": {
+      "PASS": 14,
+      "FAIL": 8,
+      "UNVERIFIED": 6
+    },
+    "check_pass_pct": 50.0,
+    "claims_total": 5,
+    "claims": {
+      "REPRODUCED": 1,
+      "EXTERNAL": 1,
+      "UNVERIFIED": 3
+    },
+    "generated_utc": "2026-12-01T06:07:15Z",
+    "auditor_version": "0.1.0"
+  },
+  "cases": [
+    {
+      "repo": "case_alpha_evidenced",
+      "path": "tests\\fixtures\\cases\\case_alpha_evidenced",
+      "checks": [
+        {
+          "repo": "case_alpha_evidenced",
+          "check": "readme_present",
+          "status": "PASS",
+          "detail": "README.md found"
+        },
+        {
+          "repo": "case_alpha_evidenced",
+          "check": "evidence_sections",
+          "status": "PASS",
+          "detail": "problem/method/results/limits sections present"
+        },
+        {
+          "repo": "case_alpha_evidenced",
+          "check": "doi_present",
+          "status": "PASS",
+          "detail": "1 DOI found"
+        },
+        {
+          "repo": "case_alpha_evidenced",
+          "check": "url_present",
+          "status": "PASS",
+          "detail": "1 data/code URL found"
+        },
+        {
+          "repo": "case_alpha_evidenced",
+          "check": "referenced_files_exist",
+          "status": "PASS",
+          "detail": "all 1 referenced files exist"
+        },
+        {
+          "repo": "case_alpha_evidenced",
+          "check": "claim_provenance",
+          "status": "PASS",
+          "detail": "all 2 numeric claims traceable (1 local, 1 external)"
+        },
+        {
+          "repo": "case_alpha_evidenced",
+          "check": "doi_registration",
+          "status": "UNVERIFIED",
+          "detail": "network verification disabled (offline mode)"
+        }
+      ],
+      "claims": [
+        {
+          "repo": "case_alpha_evidenced",
+          "source": "README.md",
+          "text": "0.8%",
+          "unit": "%",
+          "classification": "REPRODUCED",
+          "evidence": "local marker: computed locally"
+        },
+        {
+          "repo": "case_alpha_evidenced",
+          "source": "README.md",
+          "text": "18%",
+          "unit": "%",
+          "classification": "EXTERNAL",
+          "evidence": "external marker: external literature"
+        }
+      ],
+      "tally": {
+        "PASS": 6,
+        "FAIL": 0,
+        "UNVERIFIED": 1
+      },
+      "claim_tally": {
+        "REPRODUCED": 1,
+        "EXTERNAL": 1,
+        "UNVERIFIED": 0
+      }
+    },
+    {
+      "repo": "case_beta_unlabelled",
+      "path": "tests\\fixtures\\cases\\case_beta_unlabelled",
+      "checks": [
+        {
+          "repo": "case_beta_unlabelled",
+          "check": "readme_present",
+          "status": "PASS",
+          "detail": "README.md found"
+        },
+        {
+          "repo": "case_beta_unlabelled",
+          "check": "evidence_sections",
+          "status": "PASS",
+          "detail": "problem/method/results/limits sections present"
+        },
+        {
+          "repo": "case_beta_unlabelled",
+          "check": "doi_present",
+          "status": "PASS",
+          "detail": "1 DOI found"
+        },
+        {
+          "repo": "case_beta_unlabelled",
+          "check": "url_present",
+          "status": "FAIL",
+          "detail": "no data/code URL found in audited sources"
+        },
+        {
+          "repo": "case_beta_unlabelled",
+          "check": "referenced_files_exist",
+          "status": "PASS",
+          "detail": "all 1 referenced files exist"
+        },
+        {
+          "repo": "case_beta_unlabelled",
+          "check": "claim_provenance",
+          "status": "FAIL",
+          "detail": "2/2 numeric claims lack provenance"
+        },
+        {
+          "repo": "case_beta_unlabelled",
+          "check": "doi_registration",
+          "status": "UNVERIFIED",
+          "detail": "network verification disabled (offline mode)"
+        }
+      ],
+      "claims": [
+        {
+          "repo": "case_beta_unlabelled",
+          "source": "README.md",
+          "text": "3.2 mm",
+          "unit": "mm",
+          "classification": "UNVERIFIED",
+          "evidence": "no provenance marker in claim context"
+        },
+        {
+          "repo": "case_beta_unlabelled",
+          "source": "README.md",
+          "text": "12%",
+          "unit": "%",
+          "classification": "UNVERIFIED",
+          "evidence": "no provenance marker in claim context"
+        }
+      ],
+      "tally": {
+        "PASS": 4,
+        "FAIL": 2,
+        "UNVERIFIED": 1
+      },
+      "claim_tally": {
+        "REPRODUCED": 0,
+        "EXTERNAL": 0,
+        "UNVERIFIED": 2
+      }
+    },
+    {
+      "repo": "case_delta_qualitative",
+      "path": "tests\\fixtures\\cases\\case_delta_qualitative",
+      "checks": [
+        {
+          "repo": "case_delta_qualitative",
+          "check": "readme_present",
+          "status": "PASS",
+          "detail": "README.md found"
+        },
+        {
+          "repo": "case_delta_qualitative",
+          "check": "evidence_sections",
+          "status": "PASS",
+          "detail": "problem/method/results/limits sections present"
+        },
+        {
+          "repo": "case_delta_qualitative",
+          "check": "doi_present",
+          "status": "FAIL",
+          "detail": "no DOI found in audited sources"
+        },
+        {
+          "repo": "case_delta_qualitative",
+          "check": "url_present",
+          "status": "PASS",
+          "detail": "1 data/code URL found"
+        },
+        {
+          "repo": "case_delta_qualitative",
+          "check": "referenced_files_exist",
+          "status": "UNVERIFIED",
+          "detail": "no inline-code file references found"
+        },
+        {
+          "repo": "case_delta_qualitative",
+          "check": "claim_provenance",
+          "status": "UNVERIFIED",
+          "detail": "no unit-bearing numeric claims found"
+        },
+        {
+          "repo": "case_delta_qualitative",
+          "check": "doi_registration",
+          "status": "UNVERIFIED",
+          "detail": "network verification disabled (offline mode)"
+        }
+      ],
+      "claims": [],
+      "tally": {
+        "PASS": 3,
+        "FAIL": 1,
+        "UNVERIFIED": 3
+      },
+      "claim_tally": {
+        "REPRODUCED": 0,
+        "EXTERNAL": 0,
+        "UNVERIFIED": 0
+      }
+    },
+    {
+      "repo": "case_gamma_missing",
+      "path": "tests\\fixtures\\cases\\case_gamma_missing",
+      "checks": [
+        {
+          "repo": "case_gamma_missing",
+          "check": "readme_present",
+          "status": "PASS",
+          "detail": "README.md found"
+        },
+        {
+          "repo": "case_gamma_missing",
+          "check": "evidence_sections",
+          "status": "FAIL",
+          "detail": "missing: method, results"
+        },
+        {
+          "repo": "case_gamma_missing",
+          "check": "doi_present",
+          "status": "FAIL",
+          "detail": "no DOI found in audited sources"
+        },
+        {
+          "repo": "case_gamma_missing",
+          "check": "url_present",
+          "status": "FAIL",
+          "detail": "no data/code URL found in audited sources"
+        },
+        {
+          "repo": "case_gamma_missing",
+          "check": "referenced_files_exist",
+          "status": "FAIL",
+          "detail": "1/1 missing: results/metrics.json"
+        },
+        {
+          "repo": "case_gamma_missing",
+          "check": "claim_provenance",
+          "status": "FAIL",
+          "detail": "1/1 numeric claims lack provenance"
+        },
+        {
+          "repo": "case_gamma_missing",
+          "check": "doi_registration",
+          "status": "UNVERIFIED",
+          "detail": "network verification disabled (offline mode)"
+        }
+      ],
+      "claims": [
+        {
+          "repo": "case_gamma_missing",
+          "source": "README.md",
+          "text": "0.5 mm",
+          "unit": "mm",
+          "classification": "UNVERIFIED",
+          "evidence": "no provenance marker in claim context"
+        }
+      ],
+      "tally": {
+        "PASS": 1,
+        "FAIL": 5,
+        "UNVERIFIED": 1
+      },
+      "claim_tally": {
+        "REPRODUCED": 0,
+        "EXTERNAL": 0,
+        "UNVERIFIED": 1
+      }
+    }
+  ]
+}
