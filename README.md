@@ -1,3 +1,5 @@
+> **Archived. Superseded by the portfolio at https://github.com/ahmadishamulayadyakmal (see steel-data-quality-gate and reproducible-steel-models for the checks).**
+
 # Cross-case evidence audit and public release (C12)
 
 ## Industrial problem
